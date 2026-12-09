@@ -1,0 +1,11 @@
+# info — Flask request-echo app via gunicorn, behind the Apache reverse proxy.
+# No DB, so bridge networking with the port published on localhost only; Apache
+# reverse-proxies info.example.com to 127.0.0.1:9002.
+services:
+  info:
+    build: .
+    image: info:latest
+    container_name: info
+    ports:
+      - "127.0.0.1:9002:8000"
+    restart: unless-stopped
